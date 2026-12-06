@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 
 # Holds sorting algorithm and etc
 
@@ -40,11 +40,12 @@ class Task:
         return {"body": self.body, "deadline": self.deadline, "priority": self.priority, "status": self.status}
 
 
-task1 = Task("clean", "2026-11-16", 3)
-task2 = Task("shower gel", "2026-12-22", 2)
-task3 = Task("bugs", "2028-11-12", 3)
-task4 = Task("ggggggggggggggggg", "2026-11-23")
-task5 = Task("1234512345123412345234")
+task1 = Task("must be first, overdue", "2026-11-09", 3)
+task2 = Task("second.", "2026-12-25", 3)
+task3 = Task("third", "2026-12-25")
+task4 = Task("forth", None, 3)
+task5 = Task("Last")
+
 tasks = [task1, task2, task3, task4, task5]
 
 today_date = datetime.now().date()
@@ -62,5 +63,37 @@ def sort_tasks(tasks: list) -> list:
             deadline_date = datetime.strptime(task.deadline, format_str).date()
             remaining_days = deadline_date - today_date
             if remaining_days.days < 0:
-                deadline_status = "ovrd"
+                overdue.append(task)
+                continue
+            else:
+                if task.priority:
+                    priority_and_deadline.append(task)
+                    continue
+                else:
+                    deadline_no_priority.append(task)
+                    continue
+        else:
+            if task.priority:
+                priority_no_deadline.append(task)
+                continue
+            else:
+                no_deadline_no_priority.append(task)
+                continue
 
+
+
+            
+
+    for task in overdue:
+        print(task.body)
+    for task in priority_and_deadline:
+        print(task.body)
+    for task in deadline_no_priority:
+        print(task.body)
+    for task in priority_no_deadline:
+        print(task.body)
+    for task in no_deadline_no_priority:
+        print(task.body)
+
+
+sort_tasks(tasks)
