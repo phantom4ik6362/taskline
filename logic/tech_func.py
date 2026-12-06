@@ -51,6 +51,12 @@ tasks = [task1, task2, task3, task4, task5]
 today_date = datetime.now().date()
 format_str = "%Y-%m-%d"
 
+def get_deadline(task):
+    deadline_date = datetime.strptime(task.deadline, format_str).date()
+    return deadline_date
+def get_priority(task):
+    return task.priority    
+
 def sort_tasks(tasks: list) -> list:
     overdue = []
     priority_and_deadline = []
@@ -79,21 +85,6 @@ def sort_tasks(tasks: list) -> list:
             else:
                 no_deadline_no_priority.append(task)
                 continue
+    result = sorted(overdue, key=get_deadline) + sorted(priority_and_deadline, key=get_deadline) + sorted(deadline_no_priority, key=get_deadline) + sorted(priority_no_deadline, key=get_priority) + no_deadline_no_priority
+    return result
 
-
-
-            
-
-    for task in overdue:
-        print(task.body)
-    for task in priority_and_deadline:
-        print(task.body)
-    for task in deadline_no_priority:
-        print(task.body)
-    for task in priority_no_deadline:
-        print(task.body)
-    for task in no_deadline_no_priority:
-        print(task.body)
-
-
-sort_tasks(tasks)

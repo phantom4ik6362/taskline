@@ -1,6 +1,8 @@
 from datetime import datetime
 import cli
+from logic import tech_func
 
+ 
 # Taskline UI samples
 
 # !!! TODO: CREATE LOGIC TO AVOID PROBLEM WITH 99+ days LEFT
@@ -22,7 +24,9 @@ task2 = Task("shower gel", "2026-12-22", 2)
 task3 = Task("bugs", "2028-11-12", 3)
 task4 = Task("ggggggggggggggggg", "2026-11-23")
 task5 = Task("1234512345123412345234")
-tasks = [task1, task2, task3, task4, task5]
+raw_tasks = [task1, task2, task3, task4, task5]
+
+tasks = tech_func.sort_tasks(raw_tasks)
 
 
 ls2 = f"""
