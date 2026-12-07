@@ -7,7 +7,7 @@ def build_list(tasks: list) -> str:
     ### from [0] to the last one. returns fstring object, containing all tasks
     tasks_string = f""
     next_index = 1
-    line_width = 17
+    line_width = 34 # 24
     format_str = "%Y-%m-%d"
     today_date = datetime.now().date()
     
@@ -59,7 +59,7 @@ def build_list(tasks: list) -> str:
 def build_history(tasks: list) -> str:
     history_string = f""
     next_index = 1
-    line_width = 24
+    line_width = 41 # 24
 
     for task in tasks:
         if task.priority:
