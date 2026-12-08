@@ -1,11 +1,16 @@
 from datetime import datetime
+import os
 import cli
 from logic import tech_func
+
 
  
 # Taskline UI samples
 
 # !!! TODO: CREATE LOGIC TO AVOID PROBLEM WITH 99+ days LEFT
+
+def clean_up():
+    os.system('cls' if os.name == "nt" else "clear")
 
 class Task:
     def __init__(self, body, deadline=None, priority=None):
@@ -29,34 +34,24 @@ raw_tasks = [task1, task2, task3, task4, task5]
 tasks = tech_func.sort_tasks(raw_tasks)
 
 
-ls2 = f"""
-_____________________TASKLINE_____________________
 
-{cli.build_list(tasks)}
-__________________________________________________
-"""
 
-hs2 = f"""
-_____________________COMPLETED_____________________
 
-{cli.build_history(tasks)}
-___________________________________________________
-"""
+def request_input():
+    print("\n---------------------TASKLINE---------------------\n")
+    x = input("Task: ")
+    
+    clean_up()
+    print("---------------------TASKLINE---------------------\n")
+    y = input(f"{x} | Deadline [yyyy.mm.dd]: ")
+    clean_up()
+    print("---------------------TASKLINE---------------------\n")
+    z = input(f"{x} | {y} | Priority [1-3]: ")
+    clean_up()
+    print("\n---------------------TASKLINE---------------------\n")
+    print(f"{x} | {y} | {z}")
+    print("\n--------------------------------------------------")
 
-print(ls2)
-print("\n")
-print(hs2)
 
-ls = f""" 
-_______TASKLINE_______
 
-(01) clean ----------- | -01d | 08
-(02) shower gel ------ | -37d | 07
-(03) bugs ------------ | ovrd | 10
-(04) 12345123451234512 |      |   
-     3451235123 ------ | ---- | --
-(05) A --------------- | ---- | --
-
-_______________________
-"""
-
+request_input() # idea on how input could work

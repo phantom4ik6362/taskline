@@ -1,4 +1,7 @@
 from datetime import datetime
+import os
+
+clear = os.system('cls' if os.name == "nt" else "clear") # !!!! HAVE TO DECIDE, WHO'S RESPONCIBILITY IS IT
 
 # CLI interface elements are placed here
 
@@ -92,3 +95,29 @@ def build_history(tasks: list) -> str:
         history_string += f"({dynamic_index}) {formatted_body} | {task_priority}\n"
         next_index += 1
     return history_string
+
+
+# Build complete CLI elements: 
+
+def wrap_list_ui(tasks: list) -> str:
+    list_ui = f"""
+---------------------TASKLINE---------------------
+
+{build_list(tasks)}
+--------------------------------------------------
+[[LS]] | [EXIT] | [CP + ID] | [HS] | [ADD + BODY]
+--------------------------------------------------
+"""
+    return list_ui
+
+def wrap_history_ui(tasks: list) -> str:
+    history_ui = f"""
+---------------------TASKLINE---------------------
+
+{build_history(tasks)}
+--------------------------------------------------
+[LS] | [EXIT] | [CP + ID] | [[HS]] | [ADD + BODY]
+--------------------------------------------------
+"""
+    return history_ui
+
