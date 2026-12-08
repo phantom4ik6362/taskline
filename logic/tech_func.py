@@ -21,52 +21,30 @@ if no priority but deadline = send to list
 if no deadline but priority = send to list
 if nothing = send to a list
 
-then expect futher sorting
-
-
-
+then each category gets sorted by either priority or deadline,
+using default sort function, and custom get_deadline and get_priority functions
  """
-
-
-class Task:
-    def __init__(self, body, deadline=None, priority=None):
-        self.body = body
-        self.deadline = deadline
-        self.priority = priority
-        self.status = "todo"
-    def complete(self):
-        self.status = "done"
-    def return_dict(self):
-        return {"body": self.body, "deadline": self.deadline, "priority": self.priority, "status": self.status}
-
-
-task1 = Task("must be first, overdue", "2026-11-09", 3)
-task2 = Task("second.", "2026-12-25", 3)
-task3 = Task("third", "2026-12-25")
-task4 = Task("forth", None, 3)
-task5 = Task("Last")
-
-tasks = [task1, task2, task3, task4, task5]
 
 today_date = datetime.now().date()
 format_str = "%Y-%m-%d"
 
-def get_deadline(task):
+def get_deadline(task: object) -> object:
     deadline_date = datetime.strptime(task.deadline, format_str).date()
-    return deadline_date
-def get_priority(task):
+    return deadline_date 
+
+def get_priority(task: object) -> int:
     return task.priority    
 
 def sort_tasks(tasks: list) -> list:
-    overdue = []
-    priority_and_deadline = []
-    deadline_no_priority = []
-    priority_no_deadline = []
-    no_deadline_no_priority = []
+    overdue = [] # stores
+    priority_and_deadline = [] # task
+    deadline_no_priority = [] # categories
+    priority_no_deadline = [] # by
+    no_deadline_no_priority = [] # list
 
     for task in tasks:
         if task.deadline: 
-            deadline_date = datetime.strptime(task.deadline, format_str).date()
+            deadline_date = get_deadline(task) # reuses function
             remaining_days = deadline_date - today_date
             if remaining_days.days < 0:
                 overdue.append(task)
@@ -85,6 +63,14 @@ def sort_tasks(tasks: list) -> list:
             else:
                 no_deadline_no_priority.append(task)
                 continue
-    result = sorted(overdue, key=get_deadline) + sorted(priority_and_deadline, key=get_deadline) + sorted(deadline_no_priority, key=get_deadline) + sorted(priority_no_deadline, key=get_priority) + no_deadline_no_priority
+            
+    result = (sorted(overdue, key=get_deadline)
+     + sorted(priority_and_deadline, key=get_deadline)
+      + sorted(deadline_no_priority, key=get_deadline)
+       + sorted(priority_no_deadline, key=get_priority)
+        + no_deadline_no_priority) # builds final list
+
     return result
 
+def sort_history(tasks: list) -> list:
+    return tasks.reverse() # lol, quite simple. But we must be sure that they are added and read from DB in same order
